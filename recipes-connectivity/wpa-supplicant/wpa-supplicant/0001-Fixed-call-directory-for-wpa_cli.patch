@@ -1,0 +1,23 @@
+From a7a49699e8210e5a5980dc59c7196ea6741347d2 Mon Sep 17 00:00:00 2001
+From: Dusan Bajovic <dusan.bajovic@yahoo.com>
+Date: Wed, 3 Sep 2025 20:34:32 +0000
+Subject: [PATCH] Fixed call directory for wpa_cli
+Upstream-Status: Inappropriate [local build]
+
+---
+ wpa_supplicant/systemd/wpa_cli.service.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/wpa_supplicant/systemd/wpa_cli.service.in b/wpa_supplicant/systemd/wpa_cli.service.in
+index 55ad481..add4242 100644
+--- a/wpa_supplicant/systemd/wpa_cli.service.in
++++ b/wpa_supplicant/systemd/wpa_cli.service.in
+@@ -5,7 +5,7 @@ Wants=wpa_supplicant.service
+ 
+ [Service]
+ Type=simple
+-ExecStart=@BINDIR@/wpa_cli -i wlan0 -a /etc/wpa_cli.sh
++ExecStart=/usr/sbin/wpa_cli -i wlan0 -a /etc/wpa_cli.sh
+ Restart=always
+ 
+ [Install]

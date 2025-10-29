@@ -1,0 +1,16 @@
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=0
+update_config=1
+
+network={
+        ssid="zLocal"
+        #psk="i8FGCuAx3s5c"
+        psk=0de86eba37b206c9d25878b49892e96aec8bc5b096e9160cab26753f7ed7f3d5
+        priority=1
+}
+
+network={
+        ssid="SOSKIC 5G"
+        psk="TodoraDukina41_11"
+        priority=2
+}

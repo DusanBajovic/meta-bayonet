@@ -1,0 +1,34 @@
+From da6a5151967b861efd97070c870a704eff7d0f31 Mon Sep 17 00:00:00 2001
+From: Dusan Bajovic <dusan.bajovic@yahoo.com>
+Date: Thu, 21 Aug 2025 21:14:13 +0000
+Subject: [PATCH] Changed wpa_supplicant.service file to automaticaly start and
+ connect to WiFi network
+Upstream-Status: Inappropriate [local build]
+
+---
+ wpa_supplicant/systemd/wpa_supplicant.service.in | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/wpa_supplicant/systemd/wpa_supplicant.service.in b/wpa_supplicant/systemd/wpa_supplicant.service.in
+index 58a6228..57d6136 100644
+--- a/wpa_supplicant/systemd/wpa_supplicant.service.in
++++ b/wpa_supplicant/systemd/wpa_supplicant.service.in
+@@ -1,14 +1,12 @@
+ [Unit]
+ Description=WPA supplicant
+-Before=network.target
+-After=dbus.service
++After=network.target
+ Wants=network.target
+ 
+ [Service]
+-Type=dbus
+-BusName=fi.w1.wpa_supplicant1
+-ExecStart=@BINDIR@/wpa_supplicant -u
++Type=simple
++ExecStart=@BINDIR@/wpa_supplicant -c /etc/wpa_supplicant.conf -i wlan0
++ExecStartPost=@BINDIR@/udhcpc -i wlan0
+ 
+ [Install]
+ WantedBy=multi-user.target
+-Alias=dbus-fi.w1.wpa_supplicant1.service

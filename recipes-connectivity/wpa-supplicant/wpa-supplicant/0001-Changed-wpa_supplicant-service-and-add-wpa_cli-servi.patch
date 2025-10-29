@@ -1,0 +1,42 @@
+From 84a12cfbebfcd956b71d6a918a0536b4fe900882 Mon Sep 17 00:00:00 2001
+From: Dusan Bajovic <dusan.bajovic@yahoo.com>
+Date: Tue, 26 Aug 2025 20:37:52 +0000
+Subject: [PATCH] Changed wpa_supplicant service and add wpa_cli service
+Upstream-Status: Inappropriate [local build]
+
+---
+ wpa_supplicant/systemd/wpa_cli.service.in        | 12 ++++++++++++
+ wpa_supplicant/systemd/wpa_supplicant.service.in |  1 -
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+ create mode 100644 wpa_supplicant/systemd/wpa_cli.service.in
+
+diff --git a/wpa_supplicant/systemd/wpa_cli.service.in b/wpa_supplicant/systemd/wpa_cli.service.in
+new file mode 100644
+index 0000000..55ad481
+--- /dev/null
++++ b/wpa_supplicant/systemd/wpa_cli.service.in
+@@ -0,0 +1,12 @@
++[Unit]
++Description=WPA CLI Hook function for WPA SUPPLICANT 
++After=wpa_supplicant.service
++Wants=wpa_supplicant.service
++
++[Service]
++Type=simple
++ExecStart=@BINDIR@/wpa_cli -i wlan0 -a /etc/wpa_cli.sh
++Restart=always
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/wpa_supplicant/systemd/wpa_supplicant.service.in b/wpa_supplicant/systemd/wpa_supplicant.service.in
+index 7712584..0e0deeb 100644
+--- a/wpa_supplicant/systemd/wpa_supplicant.service.in
++++ b/wpa_supplicant/systemd/wpa_supplicant.service.in
+@@ -6,7 +6,6 @@ Wants=network.target
+ [Service]
+ Type=simple
+ ExecStart=@BINDIR@/wpa_supplicant -c /etc/wpa_supplicant.conf -i wlan0
+-ExecStartPost=@BINDIR@/udhcpc -i wlan0
+ Restart=on-failure
+ RestartSec=30
+ 

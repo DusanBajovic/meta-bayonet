@@ -1,0 +1,24 @@
+From aead2a84a2ff6b2d61ad27808c9906eb774bcca1 Mon Sep 17 00:00:00 2001
+From: Dusan Bajovic <dusan.bajovic@yahoo.com>
+Date: Fri, 22 Aug 2025 19:39:54 +0000
+Subject: [PATCH] Added service restart after failure and refresh every 30
+ seconds
+Upstream-Status: Inappropriate [local build]
+
+---
+ wpa_supplicant/systemd/wpa_supplicant.service.in | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/wpa_supplicant/systemd/wpa_supplicant.service.in b/wpa_supplicant/systemd/wpa_supplicant.service.in
+index 57d6136..7712584 100644
+--- a/wpa_supplicant/systemd/wpa_supplicant.service.in
++++ b/wpa_supplicant/systemd/wpa_supplicant.service.in
+@@ -7,6 +7,8 @@ Wants=network.target
+ Type=simple
+ ExecStart=@BINDIR@/wpa_supplicant -c /etc/wpa_supplicant.conf -i wlan0
+ ExecStartPost=@BINDIR@/udhcpc -i wlan0
++Restart=on-failure
++RestartSec=30
+ 
+ [Install]
+ WantedBy=multi-user.target
